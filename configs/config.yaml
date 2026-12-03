@@ -1,0 +1,10 @@
+# Глобальные настройки проекта.
+# Специфичные параметры задания — в отдельном файле configs/hwNN.yaml.
+seed: 42
+
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  models: models
+  experiments: experiments
