@@ -1,3 +1,5 @@
 run_id,hw,seed,params,metric,value,notes
 2026-12-04_hw01_variantA,hw01,42,"k=3; norm=minmax; metric=euclidean",leave_one_out_accuracy,0.462,"вариант A; данные из configs/hw01.yaml; тест: (8.0,2000)->Да, (2.0,1990)->Нет; сверка со sklearn совпала"
 2026-12-04_hw01_variantA-none,hw01,42,"k=3; norm=none; metric=euclidean",leave_one_out_accuracy,0.231,"контрпример без нормализации (сдавать нельзя): соседи выбираются по году"
+2026-12-04_hw02_page1,hw02,—,"eta=0.3; w_init=(0.12,0.7,0.7,0.5); rule=rosenblatt; epochs_max=100",train_accuracy,1.0,"вариант A; детерминировано (без случайности); 5 эпох, 9 коррекций; веса (-0.18,-0.5,0.4,0.8); тест (1,1,1)->1 (z=0.52); сверка со sklearn совпала; лог. анализ: ответ определяет траектория обучения"
+2026-12-04_hw02_page2,hw02,—,"eta=0.2; w_init=(0.6,0.3,0.2,0.2); rule=rosenblatt; epochs_max=100",train_accuracy,1.0,"2 эпохи, 2 коррекции; веса (0.2,0.3,-0.2,0); тест (1,1,1)->1 (z=0.3); у 2 предъявлений z=-5.6e-17 (грань порога, ответ устойчив); сверка со sklearn совпала"
