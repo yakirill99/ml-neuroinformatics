@@ -51,6 +51,6 @@ make test   # pytest с покрытием
 | № | Задание | Статус | PR | Тег |
 |---|---|---|---|---|
 | hw01 | [Выбор фильма (kNN)](hw01_movie_knn/README.md) | ✅ принято (вариант A) | [#1](https://github.com/yakirill99/ml-neuroinformatics/pull/1) | v0.1.0 |
-| hw02 | [Булева функция (перцептрон)](hw02_boolean_perceptron/README.md) | 🔍 на ревью (вариант A) | — | — |
+| hw02 | [Булева функция (перцептрон)](hw02_boolean_perceptron/README.md) | ✅ принято (вариант A) | [#2](https://github.com/yakirill99/ml-neuroinformatics/pull/2) | v0.2.0 |
 
 Статусы: ⏳ не начато → 🚧 в работе → 🔍 на ревью → ✅ принято (тег vX.Y.0).
