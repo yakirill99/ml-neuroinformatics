@@ -1,0 +1,71 @@
+# HW-03 «Выдача кредита»: однослойный перцептрон с непрерывной активацией.
+#
+# Единственный источник данных условия: две страницы (два скриншота LMS)
+# с одними и теми же 12 первыми строками обучающей выборки, но разными
+# активациями, η, стартовыми весами, 13-й строкой и тестовой точкой.
+#
+# В коде чисел условия нет: η, веса, выборки и тест — только здесь.
+# Другой набор данных подставляется правкой этого файла.
+
+training:
+  # Политики обучения (нюансы №2–3 карточки — в условии не заданы, фиксируем сами):
+  epochs: 1              # проходов по выборке: формула условия индексирует примеры (k)
+  prediction_threshold: 0.5  # прогноз: σ(z) >= 0.5 -> «Да»
+  normalization: minmax  # нормализация MinMax [0;1] параметрами train (нюанс №1)
+
+variants:
+  page1:  # скриншот 119: сигмоидальная активация
+    description: "страница 1 условия: сигмоидальная активация"
+    activation: sigmoid
+    eta: 0.2
+    initial_weights:
+      w0: 0.3
+      w1: 0.4
+      w2: 0.2
+    data:
+      features: [age, income]
+      target: approved
+      train:
+        - {age: 52, income: 30000, approved: true}
+        - {age: 27, income: 12000, approved: false}
+        - {age: 21, income: 2000, approved: false}
+        - {age: 71, income: 24000, approved: false}
+        - {age: 34, income: 61000, approved: true}
+        - {age: 54, income: 26000, approved: true}
+        - {age: 44, income: 70000, approved: true}
+        - {age: 24, income: 10000, approved: false}
+        - {age: 48, income: 6000, approved: false}
+        - {age: 65, income: 31000, approved: true}
+        - {age: 61, income: 14000, approved: false}
+        - {age: 39, income: 27000, approved: true}
+        - {age: 28, income: 17000, approved: true}
+      test:
+        - {age: 48, income: 17000}
+
+  page2:  # скриншот 120: ReLU-активация; 13-я строка и тестовая точка другие
+    description: "страница 2 условия: ReLU-активация"
+    activation: relu
+    eta: 0.1
+    initial_weights:
+      w0: 0.2
+      w1: 0.6
+      w2: 0.8
+    data:
+      features: [age, income]
+      target: approved
+      train:
+        - {age: 52, income: 30000, approved: true}
+        - {age: 27, income: 12000, approved: false}
+        - {age: 21, income: 2000, approved: false}
+        - {age: 71, income: 24000, approved: false}
+        - {age: 34, income: 61000, approved: true}
+        - {age: 54, income: 26000, approved: true}
+        - {age: 44, income: 70000, approved: true}
+        - {age: 24, income: 10000, approved: false}
+        - {age: 48, income: 6000, approved: false}
+        - {age: 65, income: 31000, approved: true}
+        - {age: 61, income: 14000, approved: false}
+        - {age: 39, income: 27000, approved: true}
+        - {age: 72, income: 45000, approved: true}
+      test:
+        - {age: 72, income: 45000}
