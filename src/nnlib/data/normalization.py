@@ -69,6 +69,33 @@ class ZScoreScaler:
         return self.fit(X).transform(X)
 
 
+class MaxAbsScaler:
+    """Масштабирование делением на максимум train: x' = x / max_j(x).
+
+    Третий тип нормализации для разведки устойчивости hw03 (нюанс №1
+    карточки: тип в условии не задан): сохраняет пропорции внутри признака
+    и ноль, но, как и MinMax, чувствителен к крайним значениям train.
+    """
+
+    def __init__(self) -> None:
+        self.max_: np.ndarray | None = None
+
+    def fit(self, X: np.ndarray) -> MaxAbsScaler:
+        X = np.asarray(X, dtype=float)
+        self.max_ = X.max(axis=0)
+        return self
+
+    def transform(self, X: np.ndarray) -> np.ndarray:
+        if self.max_ is None:
+            raise RuntimeError("Сначала вызовите fit(X) по обучающей выборке")
+        if np.any(self.max_ == 0):
+            raise ValueError("Нулевой максимум признака: max == 0 — деление на ноль")
+        return np.asarray(X, dtype=float) / self.max_
+
+    def fit_transform(self, X: np.ndarray) -> np.ndarray:
+        return self.fit(X).transform(X)
+
+
 class IdentityScaler:
     """«Без нормализации» (x' = x).
 
@@ -90,12 +117,13 @@ class IdentityScaler:
 SCALERS: dict[str, type] = {
     "minmax": MinMaxScaler,
     "zscore": ZScoreScaler,
+    "maxabs": MaxAbsScaler,
     "none": IdentityScaler,
 }
 
 
 def make_scaler(name: str):
-    """Создать нормализатор по имени из конфига (minmax | zscore | none)."""
+    """Создать нормализатор по имени из конфига (minmax | zscore | maxabs | none)."""
     if name not in SCALERS:
         allowed = ", ".join(sorted(SCALERS))
         msg = f"Неизвестная нормализация '{name}'. Доступно: {allowed}"
