@@ -1,0 +1,40 @@
+# =========================================================================
+# HW-01 «Выбор фильма» (kNN): данные условия и гиперпараметры.
+#
+# ЕДИНСТВЕННЫЙ источник данных задания: в коде (src/, hw01_movie_knn/,
+# tests/, notebook) ни одного числа из условия нет — всё читается отсюда.
+# Хочешь проверить метод на другом наборе фильмов или другом k — правишь
+# только этот файл, код трогать не нужно.
+# =========================================================================
+
+knn:
+  k: 3                   # условие: «Для k = 3»; нечётное k — без ничьих при голосовании
+  metric: euclidean      # euclidean | manhattan
+  normalization: minmax  # minmax | zscore | none  (вариант A = minmax; условие запрещает none)
+
+data:
+  # Порядок features важен: это колонки матрицы признаков.
+  features: [rating, year]
+  target: liked          # что предсказываем; в test-точках этого поля нет
+
+  # Обучающая выборка — 13 фильмов из формулировки (перенесено дословно).
+  # liked: true = «фильм понравился», false = «не понравился».
+  train:
+    - {rating: 9.8, year: 1986, liked: true}
+    - {rating: 6.7, year: 2001, liked: false}
+    - {rating: 9.2, year: 1974, liked: true}
+    - {rating: 8.1, year: 2010, liked: true}
+    - {rating: 7.5, year: 2005, liked: false}
+    - {rating: 3.0, year: 1990, liked: false}
+    - {rating: 8.8, year: 1995, liked: true}
+    - {rating: 7.8, year: 2000, liked: true}
+    - {rating: 4.4, year: 1986, liked: false}
+    - {rating: 5.1, year: 2003, liked: true}
+    - {rating: 8.0, year: 1988, liked: false}
+    - {rating: 8.6, year: 2016, liked: false}
+    - {rating: 9.5, year: 1986, liked: true}
+
+  # Тестовые точки — для каждой нужно выбрать «Да»/«Нет» в LMS.
+  test:
+    - {rating: 8.0, year: 2000}
+    - {rating: 2.0, year: 1990}
