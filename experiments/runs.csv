@@ -1,1 +1,3 @@
 run_id,hw,seed,params,metric,value,notes
+2026-12-04_hw01_variantA,hw01,42,"k=3; norm=minmax; metric=euclidean",leave_one_out_accuracy,0.462,"вариант A; данные из configs/hw01.yaml; тест: (8.0,2000)->Да, (2.0,1990)->Нет; сверка со sklearn совпала"
+2026-12-04_hw01_variantA-none,hw01,42,"k=3; norm=none; metric=euclidean",leave_one_out_accuracy,0.231,"контрпример без нормализации (сдавать нельзя): соседи выбираются по году"
